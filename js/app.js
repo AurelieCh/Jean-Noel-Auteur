@@ -15,6 +15,7 @@
       s: 'Une enquête du Commissaire Tricot',
       p: '13,99 €',
       pg: 305,
+      cover: 'assets/img/affaire-melusine.png',
       d: '21/11/2026',
       y: 2026,
       g: 'Roman',
@@ -29,6 +30,7 @@
       s: 'Une enquête du Commissaire Firmin Tricot',
       p: '11,96 €',
       pg: 99,
+      cover: 'assets/img/mystere-en-librairie.png',
       d: '12/08/2026',
       y: 2026,
       g: 'Policier',
@@ -42,6 +44,7 @@
       s: 'La dernière enquête de l’Inspecteur Principal Tricot',
       p: '12,96 €',
       pg: 162,
+      cover: 'assets/img/mystere-etretat.png',
       d: '01/09/2025',
       y: 2025,
       g: 'Policier',
@@ -55,6 +58,7 @@
       s: 'L’histoire d’une rencontre inoubliable, un soir, dans les rues de nos villes',
       p: '9,95 €',
       pg: 84,
+      cover: 'assets/img/venusia.png',
       d: '04/05/2020',
       y: 2020,
       g: 'Conte',
@@ -74,16 +78,30 @@
   const red = s => s.replace(/‖(.+?)‖/g, '<button type="button" class="red" aria-pressed="false">$1</button>');
   // Rendu du catalogue : les identifiants ici correspondent aux points d'ancrage vides de index.html.
   document.getElementById('files').innerHTML = B.map(b => `<article class="sheet file" data-g="${b.g}" data-book="${b.id}">
+ <button class="cover-preview" type="button" data-book="${b.id}" aria-label="Afficher la couverture de ${b.t}" aria-expanded="false"><img src="${b.cover}" alt=""><span>Voir la couverture</span></button>
+ <div class="file-paper">
  ${b.nw ? '<span class="st">Nouveau</span>' : ''}
  <h3>${b.t}</h3><p class="sub2">${b.s}</p><p class="marg">${NT[b.id]}</p>
  <p class="excerpt">${red(b.acc)}</p>
  <details><summary>Lire le résumé</summary><p>${b.r}</p></details>
  <p class="meta">${b.pg} pages, broché, paru le ${b.d}</p>
  <p class="ps">${PS[b.id]}</p>
- <div class="buy"><span class="price">${b.p}</span><a class="btn" href="${BASE + b.id}" target="_blank" rel="noopener">Commander</a></div></article>`).join('');
+ <div class="buy"><span class="price">${b.p}</span><a class="btn" href="${BASE + b.id}" target="_blank" rel="noopener">Commander</a></div>
+ </div></article>`).join('');
   document.getElementById('files').addEventListener('click', e => {
     const r = e.target.closest('.red');
     if (r) r.setAttribute('aria-pressed', r.getAttribute('aria-pressed') !== 'true')
+  });
+  document.getElementById('files').addEventListener('click', e => {
+    const cover = e.target.closest('.cover-preview');
+    if (!cover) return;
+    const isOpen = cover.getAttribute('aria-expanded') === 'true';
+    const book = B.find(item => item.id === cover.dataset.book);
+    if (!book) return;
+    cover.setAttribute('aria-expanded', String(!isOpen));
+    cover.setAttribute('aria-label', `${isOpen ? 'Afficher' : 'Replier'} la couverture de ${book.t}`);
+    cover.querySelector('span').textContent = isOpen ? 'Voir la couverture' : 'Replier la couverture';
+    cover.closest('.file').classList.toggle('cover-open', !isOpen);
   });
   document.getElementById('case').innerHTML = [B[2], B[1], B[0]].map(b => `<li><span class="y">${b.y}</span><div class="timeline-card"><strong>${b.t}</strong><p>${b.role}</p><p class="an">${AN[b.id]}</p></div></li>`).join('');
   const sel = document.getElementById('livre');

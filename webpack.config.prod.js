@@ -13,7 +13,7 @@ module.exports = merge(common, {
     }),
     new CopyPlugin({
       patterns: [
-        { from: 'assets/img', to: 'img', noErrorOnMissing: true },
+        { from: 'assets/img', to: 'assets/img', noErrorOnMissing: true },
         { from: 'assets/mp3', to: 'assets/mp3' },
         { from: 'css', to: 'css' },
         { from: 'js/vendor', to: 'js/vendor' },
