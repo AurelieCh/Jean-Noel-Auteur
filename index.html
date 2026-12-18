@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jean Noël, auteur des enquêtes du commissaire Tricot</title>
+  <meta name="claude:search"
+        content="Site d’auteur de polars humoristiques : les enquêtes du commissaire Firmin Tricot (Mystère à Étretat, Mystère en librairie, L’Affaire Mélusine) et le conte Vénusia. Ambiance de bureau de commissariat un soir de pluie, dossiers d’enquête, tampons et ficelle rouge. On y lit les résumés et on commande les livres.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="lampe" aria-hidden="true"></div>
+<div class="eclair" id="eclair" aria-hidden="true"></div>
+<!-- Navigation et scène d’accueil : les identifiants servent aussi aux liens internes et aux effets de app.js. -->
+<nav>
+  <div class="wrap"><a class="logo" href="#accueil">Jean Noël</a>
+    <div class="links"><a href="#accueil">Accueil</a><a href="#livres">Les livres</a><a href="#tricot">Tricot</a><a
+      href="#auteur">L’auteur</a><a href="#commander">Commander</a><a href="#contact">Contact</a></div>
+  </div>
+</nav>
+<header class="hero" id="accueil">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="fog"></div>
+  <div class="flash" id="flash"></div>
+  <div class="wrap">
+
+    <h1>Jean Noël</h1>
+    <p class="sub">Comédies policières et contes humanistes. Des enquêtes pleines d’humour, et des histoires qui parlent
+      au cœur.</p>
+    <div class="cta">
+      <a class="btn" href="#livres">Découvrir les livres</a>
+      <a class="btn ghost" href="#contact">Écrire à l’auteur</a>
+    </div>
+    <p class="hero-note">Note de service : il pleut, la fenêtre est restée ouverte, personne n’a avoué. — F. Tricot</p>
+    <a class="sheet pin" href="#livres"><small>Nouveau</small><b>L’Affaire Mélusine</b>Un roman sur les liens du sang,
+      paru le 21 novembre 2026.</a>
+  </div>
+
+  <div class="sill"></div>
+</header>
+
+<main class="desk">
+  <section id="livres">
+    <div class="wrap">
+      <h2>Les livres</h2>
+      <p class="intro">Quatre livres publiés, en format broché. Cliquez sur « Lire le résumé » pour en savoir plus, puis
+        commandez directement chez l’éditeur Bookmundo.</p>
+      <p class="hint">Certains passages ont été noircis. Touchez-les pour les lire.</p>
+      <div class="archive" aria-label="Boîte d’archives contenant les livres">
+        <div class="archive-back" aria-hidden="true"><span>ARCHIVES · COMMISSAIRE TRICOT</span></div>
+        <!-- app.js crée ici une fiche .file par livre à partir du catalogue B. -->
+        <div class="files" id="files"></div>
+        <div class="archive-front" aria-hidden="true"><span>ENQUÊTES CLASSÉES</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tricot">
+    <div class="wrap">
+      <h2>Les enquêtes de Firmin Tricot</h2>
+      <p class="intro">Avec <em>Mystère à Étretat</em>, Jean Noël s’est lancé dans la comédie policière : l’humour y
+        mène l’enquête autant que les indices. Inspecteur principal puis commandant, Firmin Tricot revient de livre en
+        livre, entouré de ses proches et de sa compagne Proserpine. On peut lire chaque enquête séparément, mais les
+        lire dans l’ordre permet de suivre la vie de Tricot.</p>
+      <!-- La chronologie est générée depuis les mêmes données livre que les fiches et le tableau. -->
+      <ol class="case" id="case"></ol>
+      <p class="tip">Tableau d’enquête mis à jour par Tricot en personne. La ficelle rouge est réglementaire.</p>
+    </div>
+  </section>
+
+  <section id="auteur">
+    <div class="wrap">
+      <h2>L’auteur</h2>
+      <div class="sheet fiche">
+        <div class="id">
+          <blockquote>« Le meilleur moyen de ne rien oublier de nos bons moments, c’est d’accepter d’en parler. »
+          </blockquote>
+          <p class="note">Extrait de <em>Vénusia</em></p>
+          <dl>
+            <dt>Nom</dt>
+            <dd>Jean Noël</dd>
+            <dt>Métiers</dt>
+            <dd>Éducateur, clown et mime, metteur en scène, conteur</dd>
+            <dt>Signe particulier</dt>
+            <dd>Un humour qui mène l’enquête</dd>
+            <dt>Casier judiciaire</dt>
+            <dd>Vierge. Côté humour, récidiviste.</dd>
+          </dl>
+        </div>
+        <div>
+          <p>Après une formation dans le secteur socio-éducatif, Jean Noël a fait carrière comme éducateur, au service
+            des enfants, des jeunes et des personnes en situation de fragilité. Il a enrichi son travail d’outils
+            artistiques : théâtre, expression corporelle, mise en scène, contes et créations collectives.</p>
+          <p>Artiste de spectacle, clown et mime, il a participé à de nombreuses créations locales et régionales. En
+            1981, il écrit <strong>Vénusia</strong>, un conte humaniste qu’il met en scène avec des troupes amateurs de
+            jeunes et d’enfants, présenté au Théâtre La Fontaine, à Lille.</p>
+          <p>Avec <strong>Mystère à Étretat</strong>, il passe à la comédie policière et ouvre la porte aux enquêtes de
+            Firmin Tricot.</p>
+          <div class="facts">
+            <span>Éducateur</span><span>Clown et mime</span><span>Metteur en scène</span><span>Conteur</span><span>Auteur de polars</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="commander">
+    <div class="wrap">
+      <h2>Commander un livre</h2>
+      <div class="sheet order">
+        <div class="how">
+          <div><b>1. Choisissez</b>Repérez le livre qui vous tente dans la liste ci-dessous.</div>
+          <div><b>2. Commandez</b>Le bouton vous emmène sur la page du livre chez Bookmundo, l’éditeur. Le paiement et
+            la livraison se font là-bas, en toute sécurité.
+          </div>
+          <div><b>3. Une dédicace ?</b>Pour un exemplaire dédicacé ou une commande en nombre, <a href="#contact">écrivez
+            à l’auteur</a>.
+          </div>
+        </div>
+        <div class="tw">
+          <table>
+            <thead>
+            <tr>
+              <th>Livre</th>
+              <th class="n">Pages</th>
+              <th class="n isbn">ISBN</th>
+              <th class="n">Prix</th>
+              <th></th>
+            </tr>
+            </thead>
+            <tbody id="tbl"></tbody>
+          </table>
+        </div>
+        <p class="note order-note">Prix publics TTC indiqués par Bookmundo, hors frais de port. Tous les livres sont en format broché.
+          Les pots-de-vin ne sont pas acceptés.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Contact</h2>
+        <p>Une question sur un livre, une dédicace, une commande en nombre, une invitation à un salon, en librairie ou
+          en médiathèque ? Écrivez à Jean Noël.</p>
+        <p><a href="mailto:jean.noel.auteur@gmx.fr">jean.noel.auteur@gmx.fr</a></p>
+        <p>
+          <button class="btn ghost" type="button" id="copyMail">Copier l’adresse</button>
+        </p>
+        <p>Son actualité : <a href="https://www.facebook.com/profile.php?id=61580719230943" rel="noopener"
+                              target="_blank">Jean NOEL auteur sur Facebook</a></p>
+      </div>
+      <!-- Le formulaire est traité par app.js et prépare un mailto, sans serveur d’envoi. -->
+      <form class="sheet" id="form" novalidate>
+        <div class="two">
+          <label for="nom">Votre nom
+            <input id="nom" autocomplete="name" placeholder="Nom, prénom (pas de pseudo, on vérifie)" required>
+          </label>
+          <label for="email">Votre e-mail
+            <input id="email" type="email" autocomplete="email" placeholder="Pour vous répondre, pas pour vous pister" required>
+          </label>
+        </div>
+        <label for="sujet">Sujet<select id="sujet">
+          <option>Question sur un livre</option>
+          <option>Demande de dédicace</option>
+          <option>Commande en nombre</option>
+          <option>Invitation (salon, librairie, médiathèque)</option>
+          <option>Autre</option>
+        </select></label>
+        <label for="livre">Livre concerné (facultatif)<select id="livre">
+          <option value="">Aucun en particulier</option>
+        </select></label>
+        <label for="msg">Votre message
+          <textarea id="msg" placeholder="Tout ce que vous direz pourra être retenu… en dédicace." required></textarea>
+        </label>
+        <p id="err" class="note" role="alert"></p>
+        <button class="btn" type="submit">Préparer mon message</button>
+        <p class="note">Le bouton ouvre votre messagerie avec le message déjà rédigé. Pas de micro caché, promis.</p>
+        <div id="out" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Jean Noël, auteur. Toute ressemblance avec des personnes existantes serait une enquête de plus.</span>
+    <span><a href="https://publishfr.bookmundo.com/site/?r=userwebsite/index&id=jeanNOEL" rel="noopener"
+             target="_blank">Boutique Bookmundo</a> · <a href="https://www.facebook.com/profile.php?id=61580719230943"
+                                                         rel="noopener" target="_blank">Facebook</a></span>
+  </div>
+</footer>
+
+<button id="snd" class="snd" type="button" aria-pressed="false">Activer l’ambiance</button>
+
+<!-- defer garantit que les points d’ancrage HTML existent avant l’initialisation de app.js. -->
+<script src="js/app.js" defer></script>
+</body>
+</html>
