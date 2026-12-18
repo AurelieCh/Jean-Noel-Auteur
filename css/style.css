@@ -87,6 +87,12 @@ a {
   color: var(--lampe);
 }
 
+/* Approximation d’un zoom navigateur à 120 % sur les grands écrans de bureau. */
+@media (min-width: 1800px) {
+  html {
+    zoom: 1.2;
+  }
+}
 /* Navigation et ambiance globale : les variables de lumière sont mises à jour par app.js. */
 nav {
   position: sticky;
