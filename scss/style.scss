@@ -21,7 +21,8 @@
     nav .links{display:flex;gap:2px 18px;flex-wrap:wrap}
     nav .links a{color:#e3d6bb;text-decoration:none;padding:8px 0;font-size:16px}
     nav .links a:hover{color:var(--lampe);text-decoration:underline}
-    .lampe{position:fixed;inset:0;z-index:70;pointer-events:none;background:radial-gradient(circle 460px at var(--lx,50%) var(--ly,30%),rgba(255,190,100,.11),transparent 70%),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6))}
+    .lampe{position:fixed;inset:0;z-index:70;pointer-events:none;background:radial-gradient(circle 300px at var(--lx,50%) var(--ly,30%),rgba(255,190,100,.09),transparent 70%),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6))}
+    @media(min-width:1500px){.lampe{background:radial-gradient(circle 250px at var(--lx,50%) var(--ly,30%),rgba(255,190,100,.1),transparent 70%),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6))}}
     .new{display:inline-block;background:var(--ficelle);color:#fff;padding:2px 14px;font:400 15px "Special Elite",monospace;transform:rotate(-2deg);margin-bottom:14px;box-shadow:0 3px 8px rgba(0,0,0,.5)}
     .fog{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(transparent 55%,rgba(190,210,225,.12))}
     .flash{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 45% 0,#fff,#a9c8ff 40%,transparent 80%);opacity:0}
@@ -42,7 +43,8 @@
       background:radial-gradient(circle at 20% 70%,rgba(255,200,120,.35) 0 2px,transparent 9px),radial-gradient(circle at 63% 58%,rgba(255,200,120,.3) 0 2px,transparent 8px),radial-gradient(circle at 85% 66%,rgba(140,190,230,.35) 0 2px,transparent 9px),radial-gradient(circle at 42% 74%,rgba(255,170,100,.28) 0 2px,transparent 8px),linear-gradient(#070a0e,var(--nuit2) 75%,#1d2a33);--mx:78%;--my:72%}
     .hero canvas{position:absolute;inset:0;width:100%;height:100%}
     .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - 5px),rgba(20,12,6,.9) calc(50% - 5px) calc(50% + 5px),transparent calc(50% + 5px)),linear-gradient(transparent 55%,rgba(20,12,6,.9) 55% calc(55% + 9px),transparent calc(55% + 9px));z-index:1;pointer-events:none}
-    .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx) var(--my),rgba(242,180,90,.2),transparent 42%);z-index:1;pointer-events:none}
+    .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 260px at var(--mx) var(--my),rgba(242,180,90,.12),transparent 100%);z-index:1;pointer-events:none}
+    @media(min-width:1500px){.hero::after{background:radial-gradient(circle 220px at var(--mx) var(--my),rgba(242,180,90,.14),transparent 100%)}}
     .hero .wrap{position:relative;z-index:2;padding-bottom:56px;padding-top:80px;max-width:none;margin:0;padding-left:max(6vw,18px)}
     .hero h1{font-size:clamp(54px,12vw,168px);line-height:.9;color:var(--lampe);text-shadow:0 0 40px rgba(242,180,90,.35);margin:0}
     .hero .sub{font-size:clamp(20px,2.4vw,28px);font-style:italic;max-width:30ch;margin:.3em 0 1.2em;color:#f1e6cf}
@@ -103,9 +105,6 @@
     .excerpt{margin:0}
     .file .st{position:absolute;top:18px;right:16px;border:3px double var(--ficelle);color:var(--ficelle);padding:0 10px;font:400 18px "Special Elite",monospace;transform:rotate(7deg);opacity:.85}
     .sub2{font-style:italic;color:#5b4d3e;margin:-.3em 0 .7em;max-width:30ch}
-    .red{all:unset;cursor:pointer;background:#16110d;color:transparent;border-radius:2px;padding:0 3px;transition:background .25s,color .25s}
-    .red[aria-pressed=true]{background:rgba(176,48,31,.14);color:inherit;box-shadow:0 -2px 0 var(--ficelle) inset}
-    .red:focus-visible{outline:3px solid var(--ficelle)}
     details{margin:12px 0}summary{cursor:pointer;font:400 17px "Special Elite",monospace;color:#7a2a1a;min-height:32px}
     details p{margin:.4em 0 0;font-size:17px}
     .meta{font-size:15px;color:#5b4d3e;margin:10px 0}
@@ -168,7 +167,7 @@
       .case li::after{top:26px;left:-23px;height:14px}
       .timeline-card{max-width:none;margin:6px 0 0;padding:12px 14px}
       .fiche,.contact .wrap,.two{grid-template-columns:1fr}.fiche .id{border-right:0;border-bottom:2px dashed rgba(38,32,26,.35)}.archive{margin:46px -8px 20px;padding:0 14px 72px;border-width:7px}.archive-back{top:-34px;height:78px;border-width:7px}.archive-back span{font-size:10px;padding:4px 9px}.files{grid-template-columns:1fr;gap:26px;padding-top:28px}.file:nth-child(n){transform:none;margin:20px 0 0}.archive-front{left:-7px;right:-7px;bottom:-7px;height:40px;border-width:7px}.archive-front span{font-size:10px}section:not(.contact)>.wrap{grid-template-columns:1fr}section:not(.contact)>.wrap>*,section:not(.contact)>.wrap>h2{grid-column:1}section:not(.contact)>.wrap>h2{position:static;grid-row:auto;margin-bottom:.5em}.sheet.pin{position:static;margin-top:28px;width:min(260px,80vw)}.hero::before{background:linear-gradient(transparent 26%,rgba(20,12,6,.9) 26% calc(26% + 9px),transparent calc(26% + 9px))}footer .wrap{grid-template-columns:1fr;justify-items:center;gap:10px;padding:0 20px 0;text-align:center}footer .wrap>span:first-child,footer .wrap>span:nth-child(2){justify-self:center}footer .wrap>span:nth-child(2){white-space:normal}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.red{transition:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
     /* Page 404 : ces règles sont utilisées par 404.html, qui partage les tokens et composants ci-dessus. */
     .not-found-page{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 100%,#3a2819,var(--nuit) 75%);background-attachment:fixed}

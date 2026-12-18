@@ -7,7 +7,7 @@
   const BASE = 'https://publishfr.bookmundo.com/site/?r=userwebsite/index&id=jeanNOEL/bookdetails/';
   // Catalogue central des livres : les mêmes entrées alimentent les fiches, la chronologie et les commandes.
   // Clés abrégées : t=titre, s=sous-titre, p=prix, pg=pages, d=date, y=année, g=genre,
-  // nw=nouveauté, role=place dans la chronologie, acc=extrait masqué, r=résumé.
+  // nw=nouveauté, role=place dans la chronologie, acc=extrait, r=résumé.
   const B = [
     {
       id: '22097002',
@@ -21,7 +21,7 @@
       g: 'Roman',
       nw: 1,
       role: 'Commandant à Bellevue, Tricot face à la petite Mélusine et à un secret de famille.',
-      acc: 'Une fillette de huit ans se fait arrêter pour vol à l’étalage et affirme être ‖la fille du commandant‖ qui l’interroge. Ce dernier va devoir remonter le fil d’un secret de famille pour découvrir la vérité.',
+      acc: 'Une fillette de huit ans se fait arrêter pour vol à l’étalage et affirme être la fille du commandant qui l’interroge. Ce dernier va devoir remonter le fil d’un secret de famille pour découvrir la vérité.',
       r: 'Au commissariat de Bellevue, le commandant Firmin Tricot pensait avoir tout vu. Jusqu’au jour où une petite voleuse de huit ans, Mélusine, prétend être sa fille. Entre scepticisme et vertige, Firmin se lance dans une enquête qui le mène à travers des registres de famille, des dossiers médicaux et un journal intime longtemps caché. Peu à peu se dessine l’histoire d’Éloïse Capet, disparue trop tôt, et celle de sa fille. Firmin et sa compagne Proserpine vont devoir choisir ce qu’ils sont prêts à offrir à cette enfant venue de nulle part. Un roman sur les liens du sang, ceux qu’on choisit, et les familles qu’on construit envers et contre tout.'
     },
     {
@@ -35,7 +35,7 @@
       y: 2026,
       g: 'Policier',
       role: 'Devenu commissaire, Tricot enquête sur une librairie très étrange.',
-      acc: 'Le Commissaire Firmin Tricot et son équipe enquêtent sur des ‖disparitions‖ apparemment liées à l’ouverture récente de la librairie « Nouvelles Vies ».',
+      acc: 'Le Commissaire Firmin Tricot et son équipe enquêtent sur des disparitions apparemment liées à l’ouverture récente de la librairie « Nouvelles Vies ».',
       r: 'Une librairie ouvre ses portes dans notre ville… et les événements étranges se multiplient. Pourquoi le préfet s’inquiète-t-il pour sa belle-sœur ? Pourquoi la femme du boucher a-t-elle disparu sans laisser de trace ? Firmin Tricot, épaulé par ses proches, se lance dans une enquête où les faux-semblants sont nombreux. Derrière ce qui ressemble à une simple secte se cache peut-être une réalité bien plus inquiétante…'
     },
     {
@@ -49,7 +49,7 @@
       y: 2025,
       g: 'Policier',
       role: 'Inspecteur principal, sous les ordres de la redoutable Commissaire Rachecat.',
-      acc: 'Lorsque le téléphone a sonné ce matin-là, l’Inspecteur Principal Tricot ignorait que toute cette aventure l’entraînerait vers ‖une enquête étrange‖.',
+      acc: 'Lorsque le téléphone a sonné ce matin-là, l’Inspecteur Principal Tricot ignorait que toute cette aventure l’entraînerait vers une enquête étrange.',
       r: 'La Patronne, c’est la Commissaire Principale Lucile Rachecat : hautement diplômée, ancienne directrice des services spéciaux, arrivée au commissariat pour en relever le niveau. Une poigne de fer dans un gant de velours… Neuf heures vingt, Tricot et son équipe entrent dans son bureau, en retard. « Ce que je vais vous dire doit rester strictement confidentiel. Je vous ai choisis parce que vous êtes mes meilleurs éléments… » Voilà comment l’enquête leur a été confiée.'
     },
     {
@@ -62,7 +62,7 @@
       d: '04/05/2020',
       y: 2020,
       g: 'Conte',
-      acc: 'Un conte humaniste : une étoile lointaine découvre la Terre sous les traits d’‖une petite fille‖, avant de regagner sa place au fond de l’univers.',
+      acc: 'Un conte humaniste : une étoile lointaine découvre la Terre sous les traits d’une petite fille, avant de regagner sa place au fond de l’univers.',
       r: '« Il y a maintenant de nombreuses années que tout cela est arrivé. Je n’en ai jamais parlé, peut-être par peur du ridicule. » Pendant longtemps, le narrateur n’a pas osé raconter cette rencontre. Puis il a compris que le ridicule ne tuait plus, et que le meilleur moyen de ne rien oublier de nos bons moments, c’est d’accepter d’en parler et de les faire connaître.'
     }
   ];
@@ -75,23 +75,18 @@
   };
   const PS={'22097002':'Interrogatoire d’une suspecte de huit ans : le commandant n’en sort pas indemne.','22088448':'Plusieurs disparus, une seule librairie. Le commissaire a déjà demandé s’il y avait une carte de fidélité. Pour l’enquête.','22011260':'Arrivés en retard chez la Patronne. L’équipe plaide les embouteillages (non retenu).','224811':'Dossier sans suspect ni coupable. Seule infraction : un excès de tendresse.'};
   const AN={'22011260':'Arrive en retard chez la Patronne. Ça commence bien.','22088448':'Promotion. Les ennuis suivent, comme d’habitude.','22097002':'Une fillette de huit ans et plus de questions que de réponses.'};
-  const red = s => s.replace(/‖(.+?)‖/g, '<button type="button" class="red" aria-pressed="false">$1</button>');
   // Rendu du catalogue : les identifiants ici correspondent aux points d'ancrage vides de index.html.
   document.getElementById('files').innerHTML = B.map(b => `<article class="sheet file" data-g="${b.g}" data-book="${b.id}">
  <button class="cover-preview" type="button" data-book="${b.id}" aria-label="Afficher la couverture de ${b.t}" aria-expanded="false"><img src="${b.cover}" alt=""><span>Voir la couverture</span></button>
  <div class="file-paper">
  ${b.nw ? '<span class="st">Nouveau</span>' : ''}
  <h3>${b.t}</h3><p class="sub2">${b.s}</p><p class="marg">${NT[b.id]}</p>
- <p class="excerpt">${red(b.acc)}</p>
+ <p class="excerpt">${b.acc}</p>
  <details><summary>Lire le résumé</summary><p>${b.r}</p></details>
  <p class="meta">${b.pg} pages, broché, paru le ${b.d}</p>
  <p class="ps">${PS[b.id]}</p>
  <div class="buy"><span class="price">${b.p}</span><a class="btn" href="${BASE + b.id}" target="_blank" rel="noopener">Commander</a></div>
  </div></article>`).join('');
-  document.getElementById('files').addEventListener('click', e => {
-    const r = e.target.closest('.red');
-    if (r) r.setAttribute('aria-pressed', r.getAttribute('aria-pressed') !== 'true')
-  });
   document.getElementById('files').addEventListener('click', e => {
     const cover = e.target.closest('.cover-preview');
     if (!cover) return;
@@ -274,8 +269,9 @@
   });
   addEventListener('pointermove', e => {
     const s = document.documentElement.style;
-    s.setProperty('--lx', e.clientX + 'px');
-    s.setProperty('--ly', e.clientY + 'px')
+    const zoom = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    s.setProperty('--lx', e.clientX / zoom + 'px');
+    s.setProperty('--ly', e.clientY / zoom + 'px')
   });
   const fl = document.getElementById('flash'), ec = document.getElementById('eclair');
 
@@ -632,7 +628,8 @@
   const TITRE=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Tricot vous cherche… – Jean Noël':TITRE});
   hero.addEventListener('pointermove', e => {
     const r = hero.getBoundingClientRect();
-    hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    hero.style.setProperty('--my', (e.clientY - r.top) + 'px')
+    const zoom = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    hero.style.setProperty('--mx', (e.clientX - r.left) / zoom + 'px');
+    hero.style.setProperty('--my', (e.clientY - r.top) / zoom + 'px')
   });
 }

@@ -141,9 +141,14 @@ nav .links a:hover {
   inset: 0;
   z-index: 70;
   pointer-events: none;
-  background: radial-gradient(circle 460px at var(--lx, 50%) var(--ly, 30%), rgba(255, 190, 100, 0.11), transparent 70%), radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6));
+  background: radial-gradient(circle 300px at var(--lx, 50%) var(--ly, 30%), rgba(255, 190, 100, 0.09), transparent 70%), radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6));
 }
 
+@media (min-width: 1500px) {
+  .lampe {
+    background: radial-gradient(circle 250px at var(--lx, 50%) var(--ly, 30%), rgba(255, 190, 100, 0.1), transparent 70%), radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6));
+  }
+}
 .new {
   display: inline-block;
   background: var(--ficelle);
@@ -415,11 +420,16 @@ th.n {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at var(--mx) var(--my), rgba(242, 180, 90, 0.2), transparent 42%);
+  background: radial-gradient(circle 260px at var(--mx) var(--my), rgba(242, 180, 90, 0.12), transparent 100%);
   z-index: 1;
   pointer-events: none;
 }
 
+@media (min-width: 1500px) {
+  .hero::after {
+    background: radial-gradient(circle 220px at var(--mx) var(--my), rgba(242, 180, 90, 0.14), transparent 100%);
+  }
+}
 .hero .wrap {
   position: relative;
   z-index: 2;
@@ -854,26 +864,6 @@ details[open] > p {
   color: #5b4d3e;
   margin: -0.3em 0 0.7em;
   max-width: 30ch;
-}
-
-.red {
-  all: unset;
-  cursor: pointer;
-  background: #16110d;
-  color: transparent;
-  border-radius: 2px;
-  padding: 0 3px;
-  transition: background 0.25s, color 0.25s;
-}
-
-.red[aria-pressed=true] {
-  background: rgba(176, 48, 31, 0.14);
-  color: inherit;
-  box-shadow: 0 -2px 0 var(--ficelle) inset;
-}
-
-.red:focus-visible {
-  outline: 3px solid var(--ficelle);
 }
 
 details {
@@ -1393,9 +1383,6 @@ footer a:hover {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .red {
-    transition: none;
   }
 }
 /* Page 404 : ces règles sont utilisées par 404.html, qui partage les tokens et composants ci-dessus. */
